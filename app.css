@@ -1,0 +1,2423 @@
+/* Move Google Fonts import to TOP of file, before @tailwind */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+
+/* stylelint-disable at-rule-no-unknown */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enhanced Testimonials Styling */
+
+/* Floating Elements */
+.floating-element {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.1;
+  animation: float 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Market Data Stream Animation */
+.market-data-stream .data-point {
+  position: absolute;
+  top: 20%;
+  color: #facc15;
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0.3;
+  animation: dataStream 10s linear infinite;
+}
+
+@keyframes dataStream {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+/* Trading Floor Elements */
+.trading-floor .floor-element {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.1;
+  animation: floorFloat 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes floorFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-15px) scale(1.1);
+  }
+}
+
+/* Testimonial Cards */
+.testimonial-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.testimonial-card:hover::before {
+  left: 100%;
+}
+
+/* Custom Navigation Buttons */
+.testimonials-nav-next,
+.testimonials-nav-prev {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-radius: 50%;
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+  transition: all 0.3s ease;
+}
+
+.testimonials-nav-next:hover,
+.testimonials-nav-prev:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(34, 197, 94, 0.5);
+}
+
+.testimonials-nav-next:after,
+.testimonials-nav-prev:after {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Custom Pagination */
+.testimonials-pagination .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  opacity: 1;
+  transition: all 0.3s ease;
+}
+
+.testimonials-pagination .swiper-pagination-bullet-active {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .floating-element {
+    font-size: 1.5rem;
+  }
+  
+  .testimonial-card {
+    padding: 1.5rem;
+  }
+  
+  .testimonials-nav-next,
+  .testimonials-nav-prev {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* stylelint-disable at-rule-no-unknown */
+
+/* ========================================
+   NAVIGATION HEIGHT UTILITY CLASS
+   ======================================== */
+
+.navbar-height {
+  height: 7.4rem; /* 118px - matches header height */
+}
+
+/* Performance optimizations */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400; /* Regular weight for body text */
+  line-height: 1.6; /* Comfortable reading line height */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Heading 1 - Hero titles, main page headers */
+h1 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700; /* Bold - strong and authoritative */
+  line-height: 1.2; /* Tighter for large headings */
+  letter-spacing: -0.02em; /* Slight tightening for visual balance */
+}
+
+/* Heading 2 - Section headers */
+h2 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600; /* Semi-bold - maintains hierarchy below H1 */
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Heading 3 - Subsection headings */
+h3 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600; /* Semi-bold - balanced visual weight */
+  line-height: 1.4;
+}
+
+/* Heading 4 - Smaller section titles and callouts */
+h4 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500; /* Medium weight */
+  line-height: 1.5;
+}
+
+/* Heading 5 & 6 - Minor headings */
+h5, h6 {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Paragraph text - Primary reading content */
+p {
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400; /* Regular - optimal legibility */
+  line-height: 1.6;
+}
+
+/* Small text, captions, footnotes */
+small, .caption, .footnote {
+  font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 300; /* Light weight for subtle information */
+  line-height: 1.5;
+}
+
+/* CTA Buttons and highlighted text */
+button, .cta, .nav-button, .nav-button-primary {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600; /* Semi-bold - actionable and stands out */
+  letter-spacing: 0.01em; /* Slight spacing for readability in buttons */
+}
+
+/* Navigation menu items */
+nav a, nav button {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600;
+}
+
+/* Strong emphasis text */
+strong, b {
+  font-weight: 600; /* Semi-bold for emphasis */
+}
+
+/* ========================================
+   NAVIGATION MENU TYPOGRAPHY STANDARDS
+   ======================================== */
+
+/* Main navigation menu items (desktop) - Bold and prominent */
+.nav-button,
+.nav-button span {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700; /* Bold - clearly visible in navbar */
+  letter-spacing: 0.02em; /* Slight spacing for clarity */
+  text-transform: none; /* Keep natural casing */
+}
+
+/* Primary action button (Log In) - Boldest for emphasis */
+.nav-button-primary,
+.nav-button-primary span {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 800; /* Extra bold - primary CTA stands out */
+  letter-spacing: 0.02em;
+}
+
+/* Dropdown submenu items - Semi-bold, less than main menu */
+.nav-dropdown-item {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600; /* Semi-bold - readable but less prominent */
+  letter-spacing: 0.01em;
+}
+
+/* Mobile menu main items - Bold like desktop */
+.mobile-menu-button {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700; /* Bold - matches desktop menu */
+  letter-spacing: 0.02em;
+}
+
+/* Mobile submenu items - Semi-bold, creates hierarchy */
+.mobile-submenu-item {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 600; /* Semi-bold - less prominent than parent */
+  letter-spacing: 0.01em;
+}
+
+/* Mobile Log In button - Extra bold */
+.mobile-menu-button-primary {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 800; /* Extra bold - primary action */
+  letter-spacing: 0.02em;
+}
+/* ========================================
+   REST OF YOUR CSS BELOW...
+   ======================================== */
+/* stylelint-enable at-rule-no-unknown */
+
+/* ========================================
+   DESKTOP NAVIGATION BUTTONS
+   ======================================== */
+
+/* Main navigation button style - Used for all menu items */
+.nav-button {
+  position: relative;
+  padding: 0.75rem 1.25rem; /* 12px top/bottom, 20px left/right */
+  border-radius: 0.5rem; /* 8px rounded corners */
+  cursor: pointer;
+  transition: all 0.3s ease; /* Smooth transition for all properties */
+  
+  /* Gradient background effect - Yellow glow from top-right */
+  background: linear-gradient(
+    to bottom right,
+    #0E6AC4 0%, /* Blue at top-right corner */
+    rgba(14, 106, 196, 0) 30% /* Fade to transparent */
+  );
+  background-color: rgba(14, 106, 196, 0.1); /* Semi-transparent blue base */
+  
+  /* Flexbox for icon + text alignment */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* 8px space between text and icon */
+  
+  /* Text styling */
+  white-space: nowrap; /* Prevent text wrapping */
+  font-size: 0.875rem; /* 14px font size */
+  font-weight: 600; /* Semi-bold */
+  color: white;
+  
+  /* Border with slight glow */
+  border: 1px solid rgba(14, 106, 196, 0.2);
+}
+
+/* Hover and focus states for navigation buttons */
+.nav-button:hover,
+.nav-button:focus {
+  background-color: rgba(14, 106, 196, 0.25); /* Brighter on hover */
+  box-shadow: 0 0 20px rgba(14, 106, 196, 0.4); /* Glowing shadow effect */
+  border-color: rgba(14, 106, 196, 0.5); /* Brighter border */
+  transform: translateY(-2px); /* Lift up 2px on hover */
+  outline: none; /* Remove default focus outline */
+}
+
+/* Primary action button (Log In) - Stands out with full yellow gradient */
+.nav-button-primary {
+  position: relative;
+  padding: 0.75rem 1.5rem; /* Slightly more padding than regular buttons */
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  
+  /* Full blue gradient */
+  background: linear-gradient(135deg, #0E6AC4 0%, #0a4d8a 100%);
+  
+  /* Flexbox alignment */
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  /* Text styling */
+  white-space: nowrap;
+  font-size: 0.875rem;
+  font-weight: 700; /* Bold */
+  color: #1a1a1a; /* Dark text for contrast on yellow */
+  
+  /* Drop shadow for depth */
+  box-shadow: 0 4px 15px rgba(14, 106, 196, 0.3);
+}
+
+/* Hover state for primary button */
+.nav-button-primary:hover {
+  box-shadow: 0 6px 25px rgba(14, 106, 196, 0.5); /* Stronger glow */
+  transform: translateY(-2px); /* Lift effect */
+}
+
+/* ========================================
+   DESKTOP DROPDOWN MENUS
+   ======================================== */
+
+/* Dropdown menu container - Appears below nav buttons on hover */
+.nav-dropdown {
+  position: absolute;
+  top: 100%; /* Position directly below button */
+  left: 0;
+  margin-top: 0.5rem; /* 8px gap from button */
+  width: 12rem; /* 192px wide */
+  
+  /* Gradient background for depth */
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 34, 62, 0.98), /* Dark blue at top */
+    rgba(10, 22, 40, 0.98) /* Darker blue at bottom */
+  );
+  
+  /* Border and shadows */
+  border: 1px solid rgba(14, 106, 196, 0.2); /* Blue accent border */
+  border-radius: 0.75rem; /* 12px rounded corners */
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), /* Deep shadow for depth */
+              0 0 20px rgba(14, 106, 196, 0.1); /* Subtle blue glow */
+  
+  /* Hidden by default - Appears on hover */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.95); /* Start slightly above and smaller */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth easing */
+  
+  overflow: hidden;
+  z-index: 50; /* Sit above other content */
+  backdrop-filter: blur(10px); /* Blur background behind dropdown */
+}
+
+/* Show dropdown when parent group is hovered */
+.group:hover .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1); /* Animate to normal position and size */
+}
+
+/* Individual dropdown menu item */
+.nav-dropdown-item {
+  display: block;
+  padding: 0.75rem 1rem; /* 12px vertical, 16px horizontal */
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.875rem; /* 14px */
+  transition: all 0.2s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator */
+  position: relative;
+}
+
+/* Remove border from last item */
+.nav-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+/* Hover state for dropdown items */
+.nav-dropdown-item:hover {
+  /* Gradient highlight on hover */
+  background: linear-gradient(
+    to right,
+    rgba(14, 106, 196, 0.15), /* Blue glow on left */
+    rgba(14, 106, 196, 0.05) /* Fade to right */
+  );
+  color: white; /* White text */
+  padding-left: 1.25rem; /* Indent on hover (slide effect) */
+}
+
+/* Yellow accent bar that appears on left side when hovering */
+.nav-dropdown-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: linear-gradient(to bottom, #0E6AC4, #0a4d8a); /* Blue gradient */
+  transform: scaleY(0); /* Hidden by default (zero height) */
+  transition: transform 0.2s ease;
+}
+
+/* Show accent bar on hover */
+.nav-dropdown-item:hover::before {
+  transform: scaleY(1); /* Expand to full height */
+}
+
+/* ========================================
+   MOBILE MENU
+   ======================================== */
+
+/* ========================================
+   MOBILE MENU - OPTIMIZED FOR MOBILE/TABLET
+   ======================================== */
+
+/* Mobile menu container */
+#mobile-menu {
+  max-height: calc(100vh - 7.4rem); /* Prevent overflow */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+/* Container for mobile menu sections */
+.mobile-menu-section {
+  width: 100%;
+}
+
+/* Mobile menu button style - Compact sizing */
+.mobile-menu-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem; /* Reduced from 0.75rem */
+  font-size: 0.9rem; /* Slightly smaller */
+  font-weight: 600; /* Reduced from 700 */
+  color: rgba(255, 255, 255, 0.9);
+  background: transparent;
+  border: none;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease;
+  position: relative;
+  margin-bottom: 0.25rem; /* Reduced spacing */
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Mobile submenu container - HIDDEN by default */
+.mobile-submenu {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  padding-left: 0.75rem;
+  display: none; /* Hidden by default */
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* When submenu has 'show' class, display it */
+.mobile-submenu.show {
+  display: flex;
+}
+
+/* Individual mobile submenu item - Compact */
+.mobile-submenu-item {
+  display: block;
+  padding: 0.5rem 0.75rem; /* Reduced padding */
+  font-size: 0.8rem; /* Smaller text */
+  font-weight: 500; /* Reduced weight */
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(20, 34, 62, 0.4); /* Lighter background */
+  border-left: 2px solid rgba(14, 106, 196, 0.3); /* Thinner border */
+  border-radius: 0.25rem; /* Smaller radius */
+  transition: all 0.15s ease;
+  text-decoration: none;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0.01em;
+}
+
+/* Mobile Log In button - Compact */
+.mobile-menu-button-primary {
+  display: block;
+  width: fit-content;
+  margin: 0.5rem auto; /* Reduced margin */
+  padding: 0.5rem 1.5rem; /* Reduced padding */
+  font-size: 0.85rem; /* Smaller */
+  font-weight: 700; /* Reduced from 800 */
+  color: #000;
+  background: #0E6AC4;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Hover states for better UX */
+.mobile-menu-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mobile-submenu-item:hover {
+  background: rgba(14, 106, 196, 0.1);
+  color: white;
+}
+
+.mobile-menu-button-primary:hover {
+  background: #f59e0b;
+  transform: translateY(-1px);
+}
+
+/* Active states */
+.mobile-menu-button:active {
+  background: rgba(14, 106, 196, 0.15);
+}
+
+.mobile-submenu-item:active {
+  background: rgba(14, 106, 196, 0.2);
+  color: white;
+  padding-left: 1rem;
+}
+
+.mobile-menu-button-primary:active {
+  transform: scale(0.98);
+}
+
+/* Arrow rotation animation */
+.submenu-arrow {
+  transition: transform 0.2s ease;
+}
+
+.submenu-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   HERO SECTION - CHART BACKGROUND
+   ======================================== */
+
+/* Chart background container - Shows animated candlestick chart */
+#chart-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0.25; /* 25% opacity so text is readable AND chart is visible */
+  pointer-events: none; /* Don't block clicks on hero content */
+}
+
+/* Chart inner container */
+#chart-bg > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Ensure chart canvas fills the container */
+#chart-bg canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ========================================
+   HERO SECTION - SLIDER ANIMATIONS
+   ======================================== */
+
+/* Base slide style */
+.slide {
+  transition: opacity 0.3s ease; /* Smooth fade transition */
+}
+
+/* Hidden slide state */
+.slide.hidden {
+  display: none;
+}
+
+/* Active slide state */
+.slide.active {
+  display: block;
+}
+
+/* ========================================
+   CALL-TO-ACTION BUTTONS
+   ======================================== */
+
+/* CTA button with yellow gradient */
+.cta {
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  box-shadow: 0 4px 15px rgba(250, 204, 21, 0.4); /* Glowing shadow */
+  transition: all 0.3s ease;
+}
+
+/* CTA hover state */
+.cta:hover {
+  box-shadow: 0 6px 25px rgba(250, 204, 21, 0.6); /* Stronger glow */
+  transform: translateY(-2px); /* Lift effect */
+}
+
+/* ========================================
+   ENHANCED INTERACTIVE ELEMENTS
+   ======================================== */
+
+/* Card hover effects */
+.bg-gray-800:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Icon hover animations */
+[data-lucide]:hover {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+/* Button hover effects */
+button:hover, a:hover {
+  transition: all 0.3s ease;
+}
+
+/* Swiper pagination styling */
+/* GPU acceleration for smooth animations */
+.slide {
+  will-change: transform, opacity;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.hero-title, .hero-subtitle, .hero-description {
+  will-change: transform, opacity;
+}
+
+/* Optimize chart background */
+#chart-bg {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Optimize social buttons */
+.social-button {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Optimize card animations */
+.card {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.testimonials-swiper .swiper-wrapper {
+  will-change: transform;
+}
+
+.testimonials-swiper .swiper-slide {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Prevent flash of unstyled content */
+.testimonials-swiper .swiper-slide:not(.swiper-slide-active) {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.testimonials-swiper .swiper-slide-active {
+  opacity: 1;
+}
+
+/* Optimize pagination bullets */
+.swiper-pagination-bullet {
+  background: rgba(250, 204, 21, 0.5);
+}
+
+.swiper-pagination-bullet-active {
+  background: #facc15;
+}
+
+/* Form focus effects */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.1);
+  border-color: #facc15;
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ========================================
+   GLOSSY ORB SOCIAL BUTTONS WITH BLOOM EFFECT
+   ======================================== */
+
+.social-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.social-button .bloom-container {
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  border: none;
+  background: none;
+}
+
+.social-button .bloom-container .button-container-main {
+  width: 110px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  place-content: center;
+  border-right: 5px solid white;
+  border-left: 5px solid rgba(128, 128, 128, 0.147);
+  transform: rotate(-45deg);
+  transition: all 0.5s ease-in-out;
+}
+
+.social-button .bloom-container .button-container-main .button-inner {
+  height: 60px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: rgba(100, 100, 111, 0.5) -10px 5px 10px 0px;
+  transition: all 0.5s ease-in-out;
+}
+
+.social-button .bloom-container .button-container-main .button-inner .back {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(60deg, rgb(1, 85, 103) 0%, rgb(147, 245, 255) 100%);
+}
+
+.social-button .bloom-container .button-container-main .button-inner .front {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: linear-gradient(60deg, rgb(0, 103, 140) 0%, rgb(58, 209, 233) 100%);
+  display: grid;
+  place-content: center;
+}
+
+.social-button .bloom-container .button-container-main .button-inner .front .svg {
+  fill: #ffffff;
+  opacity: 0.5;
+  width: 30px;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  transition: all 0.2s ease-in;
+}
+
+.social-button .bloom-container .button-container-main .button-glass {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.888) 100%);
+  transform: translate(0%, -50%) rotate(0deg);
+  transform-origin: bottom center;
+  transition: all 0.5s ease-in-out;
+}
+
+.social-button .bloom-container .bloom {
+  height: 1px;
+  width: 1px;
+  position: absolute;
+  background: white;
+}
+
+.social-button .bloom-container .bloom1 {
+  top: 10px;
+  right: 20px;
+  box-shadow: rgb(255, 255, 255) 0px 0px 10px 10px, rgb(255, 255, 255) 0px 0px 20px 20px;
+}
+
+.social-button .bloom-container .bloom2 {
+  bottom: 10px;
+  left: 20px;
+  box-shadow: rgba(255, 255, 255, 0.5) 0px 0px 10px 10px, rgba(255, 255, 255, 0.5) 0px 0px 30px 20px;
+}
+
+.social-button .bloom-container:hover {
+  transform: scale(1.1);
+}
+
+.social-button .bloom-container:hover .button-container-main .button-glass {
+  transform: translate(0%, -40%);
+}
+
+.social-button .bloom-container:hover .button-container-main .button-inner .front .svg {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px white);
+}
+
+.social-button .bloom-container:active {
+  transform: scale(0.7);
+}
+
+.social-button .bloom-container:active .button-container-main .button-inner {
+  transform: scale(1.2);
+}
+
+/* ========================================
+   PLATFORM-SPECIFIC SOCIAL MEDIA COLORS
+   ======================================== */
+
+/* Twitter - Keep existing cyan/blue gradient */
+.social-button.twitter .button-inner .back {
+  background: linear-gradient(60deg, rgb(1, 85, 103) 0%, rgb(147, 245, 255) 100%) !important;
+}
+
+.social-button.twitter .button-inner .front {
+  background: linear-gradient(60deg, rgb(0, 103, 140) 0%, rgb(58, 209, 233) 100%) !important;
+}
+
+/* YouTube - Red gradient */
+.social-button.youtube .button-inner .back {
+  background: linear-gradient(60deg, rgb(139, 0, 0) 0%, rgb(255, 69, 69) 100%) !important;
+}
+
+.social-button.youtube .button-inner .front {
+  background: linear-gradient(60deg, rgb(204, 0, 0) 0%, rgb(255, 0, 0) 100%) !important;
+}
+
+/* Facebook - Blue gradient */
+.social-button.facebook .button-inner .back {
+  background: linear-gradient(60deg, rgb(24, 58, 139) 0%, rgb(66, 103, 178) 100%) !important;
+}
+
+.social-button.facebook .button-inner .front {
+  background: linear-gradient(60deg, rgb(24, 119, 242) 0%, rgb(80, 150, 255) 100%) !important;
+}
+
+/* Instagram - Purple/pink/orange gradient */
+.social-button.instagram .button-inner .back {
+  background: linear-gradient(60deg, rgb(131, 58, 180) 0%, rgb(253, 29, 29) 50%, rgb(252, 176, 69) 100%) !important;
+}
+
+.social-button.instagram .button-inner .front {
+  background: linear-gradient(60deg, rgb(138, 58, 185) 0%, rgb(245, 96, 64) 50%, rgb(247, 119, 55) 100%) !important;
+}
+
+/* ========================================
+   MICROSOFT FLUENT DESIGN ACRYLIC EFFECTS
+   ======================================== */
+
+/* Navigation acrylic effect */
+.navbar-acrylic {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  background-color: rgba(10, 22, 40, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Card acrylic effect */
+.card-acrylic {
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  background-color: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   REDUCED MOTION SUPPORT
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .social-button:hover {
+    transform: none;
+  }
+  
+  .social-button:active {
+    transform: none;
+  }
+}
+
+/* ========================================
+   FOCUS MANAGEMENT FOR ACCESSIBILITY
+   ======================================== */
+
+.social-button:focus {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.social-button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.social-button:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   APP STORE BUTTONS
+   ======================================== */
+
+.app-store-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.app-store-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.app-store-button:active {
+  transform: translateY(0);
+}
+
+/* ========================================
+   CONNECT BAR STYLES
+   ======================================== */
+
+.connect-bar {
+  background: linear-gradient(135deg, #1E88E5 0%, #1565C0 100%);
+  padding: 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.connect-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ========================================
+   BLOG CARD STYLES
+   ======================================== */
+
+.blog-card {
+  background: #1f2937;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  border: 1px solid #374151;
+}
+
+.blog-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-color: #facc15;
+}
+
+.blog-card-image {
+  height: 200px;
+  background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-card-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(250, 204, 21, 0.1) 50%, transparent 70%);
+  animation: shimmer 3s infinite;
+}
+
+.blog-card-content {
+  padding: 20px;
+}
+
+.blog-card-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.blog-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.blog-card-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1f2937;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.blog-card-author {
+  font-size: 14px;
+  color: #9ca3af;
+}
+
+.blog-card-date {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.blog-card-button {
+  display: inline-block;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  color: #1f2937;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.blog-card-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(250, 204, 21, 0.4);
+}
+
+/* ========================================
+   PERFORMANCE OPTIMIZATIONS & WHITE FLASH FIXES
+   ======================================== */
+
+/* Prevent white flashing on transitions */
+* {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-perspective: 1000;
+  perspective: 1000;
+}
+
+/* Ensure all animated elements have proper backgrounds */
+.social-button,
+.blog-card,
+.app-store-button,
+.connect-bar {
+  background-color: transparent;
+}
+
+/* Fix any potential white flashes on hover states */
+.social-button:hover,
+.blog-card:hover,
+.app-store-button:hover {
+  background-color: transparent !important;
+}
+
+/* Optimize transitions for GPU acceleration */
+.social-button .bloom-container,
+.blog-card,
+.app-store-button {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+/* Ensure smooth animations without white flashes */
+
+/* ========================================
+   MOBILE & TABLET RESPONSIVE FIXES
+   ======================================== */
+
+/* Mobile (up to 767px) */
+@media (max-width: 767px) {
+  /* Connect bar mobile layout */
+  .connect-bar .flex.items-center {
+    flex-direction: column !important;
+    gap: 1rem !important;
+    text-align: center;
+  }
+  
+  .connect-bar .flex.items-center span {
+    font-size: 0.9rem;
+  }
+  
+  /* Social buttons mobile spacing */
+  .connect-bar .flex.items-center .flex {
+    gap: 1.5rem !important;
+    justify-content: center;
+  }
+  
+  /* App store buttons mobile */
+  .connect-bar .flex.items-center:last-child {
+    margin-top: 0.5rem;
+  }
+  
+  /* Header mobile fixes */
+  .navbar-acrylic .max-w-full {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  /* Mobile menu button */
+  .navbar-acrylic button {
+    padding: 0.5rem;
+  }
+}
+
+/* Tablet (768px to 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Connect bar tablet layout */
+  .connect-bar .flex.items-center {
+    gap: 1.5rem !important;
+  }
+  
+  /* Social buttons tablet spacing */
+  .connect-bar .flex.items-center .flex {
+    gap: 2rem !important;
+  }
+  
+  /* Header tablet fixes */
+  .navbar-acrylic .max-w-full {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  
+  /* Social button tablet sizing */
+  .connect-bar .social-button {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  .connect-bar .social-button .button-container-main {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  .connect-bar .social-button .button-inner {
+    height: 1.75rem;
+    width: 1.75rem;
+  }
+  
+  .connect-bar .social-button .svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  /* App store button tablet sizing */
+  .connect-bar .app-store-button {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .connect-bar .app-store-button svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Logo responsive sizing - Mobile optimization */
+@media (max-width: 640px) {
+  /* Header logo - compact on mobile */
+  .navbar-acrylic a[href="/"] .w-14 {
+    width: 3rem !important;
+    height: 3rem !important;
+  }
+  
+  /* Footer logo - compact on mobile */
+  footer a[href="/"] .w-16 {
+    width: 3.5rem !important;
+    height: 3.5rem !important;
+  }
+}
+
+/* Logo hover effects */
+a[href="/"] .bg-gradient-to-br {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+a[href="/"] .bg-gradient-to-br:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(234, 179, 8, 0.3);
+}
+
+/* Connect bar mobile optimizations - 2x2 Grid Layout */
+@media (max-width: 768px) {
+  .connect-bar .social-button {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  .connect-bar .social-button .button-container-main {
+    width: 3rem;
+    height: 3rem;
+  }
+  
+  .connect-bar .social-button .button-inner {
+    height: 1.75rem;
+    width: 1.75rem;
+  }
+  
+  .connect-bar .social-button .svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  /* Mobile 2x2 Grid Layout - Better distribution */
+  .connect-bar .grid.grid-cols-2 {
+    gap: 0.5rem;
+    max-width: 7rem;
+    margin: 0 auto;
+    justify-items: center;
+  }
+  
+  /* App store buttons - same width as social grid */
+  .connect-bar .app-store-button {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    width: 7rem;
+    max-width: 7rem;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .connect-bar .app-store-button svg {
+    width: 1rem;
+    height: 1rem;
+    margin-right: 0.5rem;
+  }
+  
+  .connect-bar .app-store-button span {
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+  
+  .connect-bar .flex.items-center {
+    gap: 1rem !important;
+  }
+  
+  .connect-bar .flex.items-center span {
+    font-size: 0.9rem;
+    text-align: center;
+  }
+  
+  /* Center the social section on mobile */
+  .connect-bar .flex.flex-col.items-center {
+    text-align: center;
+  }
+  
+  /* App store buttons container */
+  .connect-bar .flex.items-center:last-child {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+}
+
+/* Footer logo optimization */
+footer .space-y-4 a img {
+  max-width: 250px; /* Prevent logo from being too large */
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  footer .space-y-4 a img {
+    max-width: 180px; /* Smaller on mobile */
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: 1024px) {
+  /* Connect bar desktop layout */
+  .connect-bar .flex.items-center {
+    gap: 2rem !important;
+  }
+  
+  /* Social buttons desktop spacing */
+  .connect-bar .flex.items-center .flex {
+    gap: 2.5rem !important;
+  }
+  
+  /* Header desktop */
+  .navbar-acrylic .max-w-full {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+/* Additional mobile/tablet fixes */
+@media (max-width: 1023px) {
+  /* Ensure text doesn't wrap awkwardly */
+  .connect-bar span {
+    white-space: nowrap;
+  }
+  
+  /* Better button sizing on mobile */
+  .social-button .bloom-container .button-container-main {
+    width: 90px;
+  }
+  
+  .social-button .bloom-container .button-container-main .button-inner {
+    height: 50px;
+  }
+}
+
+/* Very small screens (up to 480px) */
+@media (max-width: 480px) {
+  .connect-bar .flex {
+    gap: 0.75rem !important;
+  }
+  
+  .connect-bar .flex.items-center {
+    gap: 0.75rem !important;
+  }
+  
+  .connect-bar .flex.items-center .flex {
+    gap: 1rem !important;
+  }
+  
+  .connect-bar span {
+    font-size: 0.8rem;
+  }
+  
+  /* Smaller social buttons */
+  .social-button .bloom-container .button-container-main {
+    width: 80px;
+  }
+  
+  .social-button .bloom-container .button-container-main .button-inner {
+    height: 45px;
+  }
+}
+
+/* PREMIUM EMAIL SUBSCRIPTION SECTION - TRADING EDITION */
+.email-subscription-section {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  position: relative;
+}
+
+.email-subscription-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(250, 204, 21, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.trading-chart-background {
+  background: linear-gradient(45deg, transparent 30%, rgba(250, 204, 21, 0.05) 50%, transparent 70%);
+}
+
+.chart-lines svg {
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.3));
+}
+
+.glass-container {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.benefit-item {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.benefit-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.benefit-item:hover::before {
+  left: 100%;
+}
+
+.benefit-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border-color: rgba(250, 204, 21, 0.3);
+}
+
+.benefit-icon {
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.benefit-icon::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.benefit-item:hover .benefit-icon::before {
+  width: 100%;
+  height: 100%;
+}
+
+.stats-counter {
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-counter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.1), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.stat-item {
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: scale(1.05);
+}
+
+.form-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(250, 204, 21, 0.05) 50%, transparent 70%);
+  pointer-events: none;
+}
+
+.premium-input {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.premium-input:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px rgba(250, 204, 21, 0.2);
+}
+
+.premium-input:valid {
+  border-color: rgba(34, 197, 94, 0.5);
+}
+
+.premium-input:invalid:not(:placeholder-shown) {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.input-icon {
+  transition: all 0.3s ease;
+}
+
+.premium-input:focus + .input-icon {
+  color: #facc15;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.premium-submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.premium-submit-btn:hover::before {
+  left: 100%;
+}
+
+.premium-submit-btn:active {
+  transform: scale(0.98);
+}
+
+.btn-loading {
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.validation-message {
+  transition: all 0.3s ease;
+}
+
+.validation-message.show {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+.validation-message.error {
+  color: #ef4444;
+}
+
+.validation-message.success {
+  color: #22c55e;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#success-message {
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trust-item {
+  transition: all 0.3s ease;
+}
+
+.trust-item:hover {
+  transform: translateY(-2px);
+  color: #facc15;
+}
+
+.trust-item svg {
+  transition: all 0.3s ease;
+}
+
+.trust-item:hover svg {
+  transform: scale(1.2);
+}
+
+/* Responsive Design for Email Section */
+@media (max-width: 1024px) {
+  .content-grid {
+    gap: 2rem;
+  }
+  
+  .left-content h2 {
+    font-size: 2.5rem;
+  }
+  
+  .stats-counter {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .stat-divider {
+    width: 100%;
+    height: 1px;
+  }
+}
+
+@media (max-width: 768px) {
+  .email-subscription-section {
+    padding: 3rem 1rem;
+  }
+  
+  .content-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .left-content h2 {
+    font-size: 2rem;
+    text-align: center;
+  }
+  
+  .left-content p {
+    text-align: center;
+  }
+  
+  .benefit-item {
+    padding: 1rem;
+  }
+  
+  .benefit-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  
+  .benefit-icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  .stats-counter {
+    padding: 1rem;
+    flex-direction: row;
+    justify-content: space-around;
+  }
+  
+  .stat-item {
+    text-align: center;
+  }
+  
+  .stat-item div:first-child {
+    font-size: 1.5rem;
+  }
+  
+  .form-container {
+    padding: 1.5rem;
+  }
+  
+  .form-header h3 {
+    font-size: 1.5rem;
+  }
+  
+  .trust-indicators {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .trust-item {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .email-subscription-section {
+    padding: 2rem 0.5rem;
+  }
+  
+  .left-content h2 {
+    font-size: 1.75rem;
+  }
+  
+  .left-content p {
+    font-size: 1rem;
+  }
+  
+  .benefit-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .stats-counter {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .stat-divider {
+    display: none;
+  }
+  
+  .form-container {
+    padding: 1rem;
+  }
+  
+  .premium-input {
+    padding: 0.75rem;
+  }
+  
+  .premium-submit-btn {
+    padding: 0.75rem;
+  }
+}
+
+/* WORLD-CLASS WHY CHOOSE SECTION - CONVERSION OPTIMIZED */
+.why-choose-section {
+  position: relative;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+}
+
+/* Floating Particles Animation */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, rgba(250, 204, 21, 0.3), rgba(14, 106, 196, 0.3));
+  animation: float 6s ease-in-out infinite;
+}
+
+.particle-1 {
+  width: 4px;
+  height: 4px;
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.particle-2 {
+  width: 6px;
+  height: 6px;
+  top: 60%;
+  right: 15%;
+  animation-delay: 2s;
+}
+
+.particle-3 {
+  width: 3px;
+  height: 3px;
+  top: 80%;
+  left: 80%;
+  animation-delay: 4s;
+}
+
+.particle-4 {
+  width: 5px;
+  height: 5px;
+  top: 40%;
+  left: 70%;
+  animation-delay: 1s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(-20px) rotate(180deg);
+    opacity: 1;
+  }
+}
+
+/* Conversion Cards */
+.conversion-card {
+  perspective: 1000px;
+}
+
+.card-inner {
+  transform-style: preserve-3d;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.320, 1);
+  will-change: transform, box-shadow;
+}
+
+.conversion-card:hover .card-inner {
+  transform: rotateY(5deg) rotateX(5deg);
+}
+
+/* Icon Animations */
+.icon-container {
+  position: relative;
+  z-index: 10;
+}
+
+.icon-container svg {
+  transition: all 0.3s ease;
+}
+
+.conversion-card:hover .icon-container svg {
+  transform: scale(1.1);
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.5));
+}
+
+/* Social Proof Badges */
+.proof-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.proof-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(34, 197, 94, 0.2), transparent);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* CTA Button Enhancements */
+.cta-container a {
+  position: relative;
+  overflow: hidden;
+  background-size: 200% 200%;
+  background-image: linear-gradient(45deg, var(--tw-gradient-stops));
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.cta-container a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.cta-container a:hover::before {
+  left: 100%;
+}
+
+/* Trust Bar Stats */
+.trust-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.trust-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.1), transparent);
+  animation: trustShimmer 4s infinite;
+}
+
+@keyframes trustShimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+.stat-item {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+}
+
+.stat-number {
+  font-variant-numeric: tabular-nums;
+  transition: all 0.3s ease;
+}
+
+.stat-item:hover .stat-number {
+  transform: scale(1.1);
+  text-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
+}
+
+/* Guarantee Badge */
+.guarantee-badge {
+  position: relative;
+}
+
+.guarantee-badge svg {
+  animation: pulse 2s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .why-choose-section {
+    padding: 4rem 1rem;
+  }
+  
+  .headline-block h2 {
+    font-size: 3rem;
+  }
+  
+  .conversion-card:hover .card-inner {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .why-choose-section {
+    padding: 3rem 1rem;
+  }
+  
+  .headline-block h2 {
+    font-size: 2.5rem;
+  }
+  
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .trust-bar .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  .icon-container .w-24 {
+    width: 5rem;
+    height: 5rem;
+  }
+  
+  .icon-container svg {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .why-choose-section {
+    padding: 2rem 0.5rem;
+  }
+  
+  .headline-block h2 {
+    font-size: 2rem;
+  }
+  
+  .card-inner {
+    padding: 1.5rem;
+  }
+  
+  .trust-bar {
+    padding: 1.5rem;
+  }
+  
+  .trust-bar .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Performance Optimizations */
+.conversion-card,
+.card-inner,
+.icon-container,
+.proof-badge,
+.cta-container,
+.stat-item {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .particle,
+  .card-inner,
+  .icon-container svg,
+  .proof-badge::before,
+  .trust-bar::before,
+  .guarantee-badge svg {
+    animation: none;
+  }
+  
+  .conversion-card:hover .card-inner {
+    transform: none;
+  }
+  
+  .stat-item:hover {
+    transform: none;
+  }
+}
+
+/* New Premium Sections Animations */
+
+/* Alert Ticker Animation */
+.alert-ticker-stream {
+  position: relative;
+  height: 100%;
+}
+
+.ticker-item {
+  position: absolute;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #22c55e;
+  animation: tickerMove 8s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes tickerMove {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.6;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(100vw);
+    opacity: 0;
+  }
+}
+
+/* Course Elements Animation */
+.course-elements {
+  position: relative;
+  height: 100%;
+}
+
+.course-element {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.1;
+  animation: float 8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-25px) rotate(-2deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(1deg);
+  }
+}
+
+/* Indicator Charts Animation */
+.indicator-charts {
+  position: relative;
+  height: 100%;
+}
+
+.chart-line {
+  position: absolute;
+  width: 60px;
+  height: 30px;
+  border: 2px solid #f97316;
+  border-radius: 15px;
+  opacity: 0.1;
+  animation: chartPulse 4s ease-in-out infinite;
+}
+
+.chart-line::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 20px;
+  height: 2px;
+  background: #f97316;
+  transform: translateY(-50%);
+}
+
+.chart-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 15px;
+  height: 2px;
+  background: #f97316;
+  transform: translateY(-50%);
+}
+
+@keyframes chartPulse {
+  0%, 100% {
+    opacity: 0.1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.3;
+    transform: scale(1.1);
+  }
+}
+
+/* Mentor Elements Animation */
+.mentor-elements {
+  position: relative;
+  height: 100%;
+}
+
+.mentor-element {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.1;
+  animation: mentorFloat 10s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mentorFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-20px) rotate(5deg) scale(1.1);
+  }
+  50% {
+    transform: translateY(-30px) rotate(-5deg) scale(0.9);
+  }
+  75% {
+    transform: translateY(-15px) rotate(3deg) scale(1.05);
+  }
+}
+
+/* Difference Elements Animation */
+.difference-elements {
+  position: relative;
+  height: 100%;
+}
+
+.difference-element {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.1;
+  animation: differenceBounce 6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes differenceBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-25px) rotate(10deg);
+  }
+  60% {
+    transform: translateY(-15px) rotate(-5deg);
+  }
+  80% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Professional Wall Street Standards */
+.professional-card {
+  min-height: 420px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(51, 65, 85, 0.5);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.professional-card:hover {
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+.professional-card-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.professional-icon {
+  width: 4rem;
+  height: 4rem;
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.professional-icon:hover {
+  transform: scale(1.05);
+}
+
+.professional-icon svg {
+  width: 2rem;
+  height: 2rem;
+  color: #3b82f6;
+}
+
+.professional-cta {
+  width: 100%;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  color: white;
+  border: 1px solid #3b82f6;
+}
+
+.professional-cta:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.1);
+}
+
+.professional-heading {
+  color: #f8fafc;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.professional-text {
+  color: #cbd5e1;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.professional-accent {
+  color: #3b82f6;
+  font-weight: 600;
+}
+
+.professional-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.professional-section {
+  padding: 5rem 1.5rem;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.professional-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 9999px;
+  color: #3b82f6;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.professional-badge-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: #3b82f6;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+/* Remove all childish animations */
+.floating-element,
+.course-element,
+.mentor-element,
+.difference-element,
+.ticker-item,
+.chart-line {
+  display: none !important;
+}
+
+/* Responsive adjustments for new animations */
+@media (max-width: 768px) {
+  .professional-card {
+    min-height: 380px;
+    padding: 1.5rem;
+  }
+  
+  .professional-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  
+  .professional-icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  
+  .professional-heading {
+    font-size: 1.25rem;
+  }
+}

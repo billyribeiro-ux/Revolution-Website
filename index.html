@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg?auto=compress&cs=tinysrgb&w=32" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3b82f6" />
+    <meta name="description" content="Professional HTML5 Trading Room with Live Streaming, Chat, and Real-Time Alerts" />
+
+    <!-- CSP: Allow Spotify SDK and other required resources -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://sdk.scdn.co https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: blob:; font-src 'self' data:; connect-src 'self' https://ngknerhbcrcwjlxquzsf.supabase.co wss://ngknerhbcrcwjlxquzsf.supabase.co https://api.spotify.com https://accounts.spotify.com wss://*.livekit.cloud https://*.livekit.cloud; media-src 'self' https: blob: data:; frame-src 'self' https://open.spotify.com https://sdk.scdn.co; worker-src 'self' blob:;" />
+
+    <link rel="apple-touch-icon" href="https://images.pexels.com/photos/210607/pexels-photo-210607.jpeg?auto=compress&cs=tinysrgb&w=180" />
+
+    <link rel="preconnect" href="ngknerhbcrcwjlxquzsf.supabase.co" crossorigin />
+    <link rel="preconnect" href="https://sdk.scdn.co" crossorigin />
+    <link rel="dns-prefetch" href="https://api.spotify.com" />
+
+    <!-- Spotify Web Playback SDK: Load early with proper error handling -->
+    <script>
+      // Global state for SDK loading
+      window.__spotifySDK = {
+        loading: false,
+        loaded: false,
+        error: null,
+        startTime: null
+      };
+
+      // Define callback before loading script
+      window.onSpotifyWebPlaybackSDKReady = function() {
+        console.log('✅ [SDK] Spotify Web Playback SDK Ready');
+        window.__spotifySDK.loaded = true;
+        window.__spotifySDK.loading = false;
+        window.__spotifySDK.loadTime = Date.now() - window.__spotifySDK.startTime;
+
+        // Dispatch custom event for app to listen to
+        window.dispatchEvent(new CustomEvent('spotify-sdk-ready'));
+      };
+
+      // Load Spotify SDK with comprehensive error handling
+      (function() {
+        // Detect WebContainer environments where SDK might be blocked
+        var isWebContainer =
+          window.location.hostname.includes('stackblitz') ||
+          window.location.hostname.includes('webcontainer') ||
+          window.location.hostname.includes('local-credentialless') ||
+          window.location.hostname.includes('bolt.new');
+
+        if (isWebContainer) {
+          console.warn('⚠️ [SDK] WebContainer environment detected - Spotify SDK may be restricted');
+          window.__spotifySDK.environment = 'webcontainer';
+        }
+
+        window.__spotifySDK.loading = true;
+        window.__spotifySDK.startTime = Date.now();
+
+        var script = document.createElement('script');
+        script.id = 'spotify-sdk';
+        script.src = 'https://sdk.scdn.co/spotify-player.js';
+        script.async = true;
+        script.defer = true;
+
+        script.onerror = function(e) {
+          console.error('❌ [SDK] Failed to load Spotify SDK script:', e);
+          window.__spotifySDK.loading = false;
+          window.__spotifySDK.error = 'Script load failed - network error or CSP blocked';
+          window.dispatchEvent(new CustomEvent('spotify-sdk-error', {
+            detail: { error: 'Script load failed', type: 'network' }
+          }));
+        };
+
+        script.onload = function() {
+          console.log('📦 [SDK] Spotify SDK script loaded, waiting for initialization...');
+
+          // Set timeout if SDK doesn't initialize within 15 seconds
+          setTimeout(function() {
+            if (!window.__spotifySDK.loaded) {
+              console.error('❌ [SDK] Spotify SDK script loaded but never initialized');
+              window.__spotifySDK.error = 'SDK loaded but callback never fired';
+              window.dispatchEvent(new CustomEvent('spotify-sdk-error', {
+                detail: { error: 'Initialization timeout', type: 'timeout' }
+              }));
+            }
+          }, 15000);
+        };
+
+        document.head.appendChild(script);
+      })();
+    </script>
+
+    <title>Trading Room Platform</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

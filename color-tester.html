@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Design System Builder - RTP</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a1628;
+      color: white;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #facc15, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 2rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 2rem;
+    }
+
+    /* CONTROLS PANEL */
+    .controls {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 2rem;
+      border-radius: 16px;
+      position: sticky;
+      top: 2rem;
+      max-height: calc(100vh - 4rem);
+      overflow-y: auto;
+    }
+
+    .control-section {
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .control-section:last-child {
+      border-bottom: none;
+    }
+
+    .control-section h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      color: #facc15;
+    }
+
+    .control-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 600;
+    }
+
+    .color-input-wrapper {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    input[type="color"] {
+      width: 50px;
+      height: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      color: white;
+      font-family: 'Courier New', monospace;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #facc15;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #facc15;
+      cursor: pointer;
+      border: none;
+    }
+
+    .range-value {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .range-value span:last-child {
+      color: #facc15;
+      font-weight: 600;
+    }
+
+    /* PREVIEW PANEL */
+    .preview {
+      background: rgba(255, 255, 255, 0.02);
+      padding: 2rem;
+      border-radius: 16px;
+    }
+
+    .preview h2 {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      color: #facc15;
+    }
+
+    .preview-section {
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+    }
+
+    .preview-section h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: white;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .button-demo {
+      text-align: center;
+    }
+
+    .button-demo p {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* DYNAMIC BUTTON STYLES */
+    .btn {
+      padding: var(--btn-padding);
+      font-size: var(--btn-font-size);
+      font-weight: 600;
+      border: none;
+      border-radius: var(--btn-radius);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+      color: var(--btn-primary-text);
+      box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), var(--btn-shadow));
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 6px 25px rgba(var(--color-primary-rgb), var(--btn-shadow-hover));
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark));
+      color: var(--btn-secondary-text);
+      box-shadow: 0 4px 15px rgba(var(--color-secondary-rgb), var(--btn-shadow));
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 6px 25px rgba(var(--color-secondary-rgb), var(--btn-shadow-hover));
+      transform: translateY(-2px);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, var(--color-success), var(--color-success-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(var(--color-success-rgb), var(--btn-shadow));
+    }
+
+    .btn-success:hover {
+      box-shadow: 0 6px 25px rgba(var(--color-success-rgb), var(--btn-shadow-hover));
+      transform: translateY(-2px);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, var(--color-warning), var(--color-warning-dark));
+      color: #1a1a1a;
+      box-shadow: 0 4px 15px rgba(var(--color-warning-rgb), var(--btn-shadow));
+    }
+
+    .btn-warning:hover {
+      box-shadow: 0 6px 25px rgba(var(--color-warning-rgb), var(--btn-shadow-hover));
+      transform: translateY(-2px);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, var(--color-danger), var(--color-danger-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(var(--color-danger-rgb), var(--btn-shadow));
+    }
+
+    .btn-danger:hover {
+      box-shadow: 0 6px 25px rgba(var(--color-danger-rgb), var(--btn-shadow-hover));
+      transform: translateY(-2px);
+    }
+
+    .btn-info {
+      background: linear-gradient(135deg, var(--color-info), var(--color-info-dark));
+      color: white;
+      box-shadow: 0 4px 15px rgba(var(--color-info-rgb), var(--btn-shadow));
+    }
+
+    .btn-info:hover {
+      box-shadow: 0 6px 25px rgba(var(--color-info-rgb), var(--btn-shadow-hover));
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(var(--color-primary-rgb), 0.1);
+      box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.3);
+    }
+
+    .btn-ghost {
+      background: rgba(var(--color-primary-rgb), 0.1);
+      color: var(--color-primary);
+      border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(var(--color-primary-rgb), 0.2);
+      border-color: rgba(var(--color-primary-rgb), 0.4);
+    }
+
+    /* SIZE VARIATIONS */
+    .btn-xs { --btn-padding: 0.375rem 0.75rem; --btn-font-size: 0.75rem; }
+    .btn-sm { --btn-padding: 0.5rem 1rem; --btn-font-size: 0.875rem; }
+    .btn-md { --btn-padding: 0.75rem 1.5rem; --btn-font-size: 1rem; }
+    .btn-lg { --btn-padding: 1rem 2rem; --btn-font-size: 1.125rem; }
+    .btn-xl { --btn-padding: 1.25rem 2.5rem; --btn-font-size: 1.25rem; }
+
+    /* CSS OUTPUT */
+    .css-output {
+      margin-top: 3rem;
+      background: #1a1a2e;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .css-output h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #facc15;
+    }
+
+    .code-block {
+      background: #0f0f1e;
+      padding: 1.5rem;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875rem;
+      color: #a9b7c6;
+      overflow-x: auto;
+      position: relative;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .copy-code-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      padding: 0.5rem 1rem;
+      background: #facc15;
+      color: #0a1628;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      z-index: 10;
+    }
+
+    .copy-code-btn:hover {
+      background: #f59e0b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Complete Design System Builder</h1>
+    <p class="subtitle">Build your complete button system with live preview</p>
+
+    <div class="layout">
+      <!-- CONTROLS -->
+      <div class="controls">
+        
+        <!-- PRIMARY COLOR -->
+        <div class="control-section">
+          <h3>Primary Color</h3>
+          <div class="control-group">
+            <label>Primary</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="primary" value="#facc15">
+              <input type="text" id="primary-hex" value="#facc15" readonly>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Primary Dark</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="primary-dark" value="#f59e0b">
+              <input type="text" id="primary-dark-hex" value="#f59e0b" readonly>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Primary Text Color</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="primary-text" value="#1a1a1a">
+              <input type="text" id="primary-text-hex" value="#1a1a1a" readonly>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECONDARY COLOR -->
+        <div class="control-section">
+          <h3>Secondary Color</h3>
+          <div class="control-group">
+            <label>Secondary</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="secondary" value="#6b7280">
+              <input type="text" id="secondary-hex" value="#6b7280" readonly>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Secondary Dark</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="secondary-dark" value="#4b5563">
+              <input type="text" id="secondary-dark-hex" value="#4b5563" readonly>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Secondary Text Color</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="secondary-text" value="#ffffff">
+              <input type="text" id="secondary-text-hex" value="#ffffff" readonly>
+            </div>
+          </div>
+        </div>
+
+        <!-- STATUS COLORS -->
+        <div class="control-section">
+          <h3>Status Colors</h3>
+          <div class="control-group">
+            <label>Success</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="success" value="#10b981">
+              <input type="text" id="success-hex" value="#10b981" readonly>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Warning</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="warning" value="#f59e0b">
+              <input type="text" id="warning-hex" value="#f59e0b" readonly>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Danger</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="danger" value="#ef4444">
+              <input type="text" id="danger-hex" value="#ef4444" readonly>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Info</label>
+            <div class="color-input-wrapper">
+              <input type="color" id="info" value="#3b82f6">
+              <input type="text" id="info-hex" value="#3b82f6" readonly>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUTTON SETTINGS -->
+        <div class="control-section">
+          <h3>Button Settings</h3>
+          <div class="control-group">
+            <label>Border Radius (px)</label>
+            <input type="range" id="btn-radius" min="0" max="50" value="8" step="1">
+            <div class="range-value">
+              <span>0px (Sharp)</span>
+              <span id="radius-value">8px</span>
+              <span>50px (Pill)</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Shadow Intensity</label>
+            <input type="range" id="shadow-intensity" min="0" max="1" value="0.3" step="0.1">
+            <div class="range-value">
+              <span>None</span>
+              <span id="shadow-value">0.3</span>
+              <span>Strong</span>
+            </div>
+          </div>
+          <div class="control-group">
+            <label>Hover Shadow Intensity</label>
+            <input type="range" id="shadow-hover" min="0" max="1" value="0.5" step="0.1">
+            <div class="range-value">
+              <span>None</span>
+              <span id="shadow-hover-value">0.5</span>
+              <span>Strong</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- PREVIEW -->
+      <div class="preview">
+        <h2>Live Preview</h2>
+
+        <!-- ALL BUTTON TYPES -->
+        <div class="preview-section">
+          <h3>Button Variants (Medium Size)</h3>
+          <div class="button-grid">
+            <div class="button-demo">
+              <p>Primary</p>
+              <button class="btn btn-primary btn-md">Click Me</button>
+            </div>
+            <div class="button-demo">
+              <p>Secondary</p>
+              <button class="btn btn-secondary btn-md">Click Me</button>
+            </div>
+            <div class="button-demo">
+              <p>Success</p>
+              <button class="btn btn-success btn-md">Click Me</button>
+            </div>
+            <div class="button-demo">
+              <p>Warning</p>
+              <button class="btn btn-warning btn-md">Click Me</button>
+            </div>
+            <div class="button-demo">
+              <p>Danger</p>
+              <button class="btn btn-danger btn-md">Click Me</button>
+            </div>
+            <div class="button-demo">
+              <p>Info</p>
+              <button class="btn btn-info btn-md">Click Me</button>
+            </div>
+            <div class="button-demo">
+              <p>Outline</p>
+              <button class="btn btn-outline btn-md">Click Me</button>
+            </div>
+            <div class="button-demo">
+              <p>Ghost</p>
+              <button class="btn btn-ghost btn-md">Click Me</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUTTON SIZES -->
+        <div class="preview-section">
+          <h3>Button Sizes (Primary)</h3>
+          <div class="button-grid">
+            <div class="button-demo">
+              <p>Extra Small</p>
+              <button class="btn btn-primary btn-xs">Button XS</button>
+            </div>
+            <div class="button-demo">
+              <p>Small</p>
+              <button class="btn btn-primary btn-sm">Button SM</button>
+            </div>
+            <div class="button-demo">
+              <p>Medium</p>
+              <button class="btn btn-primary btn-md">Button MD</button>
+            </div>
+            <div class="button-demo">
+              <p>Large</p>
+              <button class="btn btn-primary btn-lg">Button LG</button>
+            </div>
+            <div class="button-demo">
+              <p>Extra Large</p>
+              <button class="btn btn-primary btn-xl">Button XL</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CSS OUTPUT -->
+        <div class="css-output">
+          <h3>Copy CSS to app.css</h3>
+          <div class="code-block">
+            <button class="copy-code-btn" onclick="copyCSS()">Copy All CSS</button>
+            <pre id="css-code"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let config = {
+      primary: '#facc15',
+      primaryDark: '#f59e0b',
+      primaryText: '#1a1a1a',
+      secondary: '#6b7280',
+      secondaryDark: '#4b5563',
+      secondaryText: '#ffffff',
+      success: '#10b981',
+      successDark: '#059669',
+      warning: '#f59e0b',
+      warningDark: '#d97706',
+      danger: '#ef4444',
+      dangerDark: '#dc2626',
+      info: '#3b82f6',
+      infoDark: '#2563eb',
+      btnRadius: 8,
+      shadowIntensity: 0.3,
+      shadowHover: 0.5
+    };
+
+    function hexToRgb(hex) {
+      const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      return result ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16)
+      } : null;
+    }
+
+    function updateCSS() {
+      const root = document.documentElement;
+      
+      // Primary
+      const primaryRgb = hexToRgb(config.primary);
+      root.style.setProperty('--color-primary', config.primary);
+      root.style.setProperty('--color-primary-dark', config.primaryDark);
+      root.style.setProperty('--color-primary-rgb', `${primaryRgb.r}, ${primaryRgb.g}, ${primaryRgb.b}`);
+      root.style.setProperty('--btn-primary-text', config.primaryText);
+      
+      // Secondary
+      const secondaryRgb = hexToRgb(config.secondary);
+      root.style.setProperty('--color-secondary', config.secondary);
+      root.style.setProperty('--color-secondary-dark', config.secondaryDark);
+      root.style.setProperty('--color-secondary-rgb', `${secondaryRgb.r}, ${secondaryRgb.g}, ${secondaryRgb.b}`);
+      root.style.setProperty('--btn-secondary-text', config.secondaryText);
+      
+      // Success
+      const successRgb = hexToRgb(config.success);
+      root.style.setProperty('--color-success', config.success);
+      root.style.setProperty('--color-success-dark', config.successDark);
+      root.style.setProperty('--color-success-rgb', `${successRgb.r}, ${successRgb.g}, ${successRgb.b}`);
+      
+      // Warning
+      const warningRgb = hexToRgb(config.warning);
+      root.style.setProperty('--color-warning', config.warning);
+      root.style.setProperty('--color-warning-dark', config.warningDark);
+      root.style.setProperty('--color-warning-rgb', `${warningRgb.r}, ${warningRgb.g}, ${warningRgb.b}`);
+      
+      // Danger
+      const dangerRgb = hexToRgb(config.danger);
+      root.style.setProperty('--color-danger', config.danger);
+      root.style.setProperty('--color-danger-dark', config.dangerDark);
+      root.style.setProperty('--color-danger-rgb', `${dangerRgb.r}, ${dangerRgb.g}, ${dangerRgb.b}`);
+      
+      // Info
+      const infoRgb = hexToRgb(config.info);
+      root.style.setProperty('--color-info', config.info);
+      root.style.setProperty('--color-info-dark', config.infoDark);
+      root.style.setProperty('--color-info-rgb', `${infoRgb.r}, ${infoRgb.g}, ${infoRgb.b}`);
+      
+      // Button settings
+      root.style.setProperty('--btn-radius', `${config.btnRadius}px`);
+      root.style.setProperty('--btn-shadow', config.shadowIntensity);
+      root.style.setProperty('--btn-shadow-hover', config.shadowHover);
+      
+      updateCSSOutput();
+    }
+
+    function updateCSSOutput() {
+      const primaryRgb = hexToRgb(config.primary);
+      const secondaryRgb = hexToRgb(config.secondary);
+      const successRgb = hexToRgb(config.success);
+      const warningRgb = hexToRgb(config.warning);
+      const dangerRgb = hexToRgb(config.danger);
+      const infoRgb = hexToRgb(config.info);
+      
+      const css = `:root {
+  /* PRIMARY COLOR */
+  --color-primary: ${config.primary};
+  --color-primary-dark: ${config.primaryDark};
+  --color-primary-rgb: ${primaryRgb.r}, ${primaryRgb.g}, ${primaryRgb.b};
+  --btn-primary-text: ${config.primaryText};
+  
+  /* SECONDARY COLOR */
+  --color-secondary: ${config.secondary};
+  --color-secondary-dark: ${config.secondaryDark};
+  --color-secondary-rgb: ${secondaryRgb.r}, ${secondaryRgb.g}, ${secondaryRgb.b};
+  --btn-secondary-text: ${config.secondaryText};
+  
+  /* SUCCESS COLOR */
+  --color-success: ${config.success};
+  --color-success-dark: ${config.successDark};
+  --color-success-rgb: ${successRgb.r}, ${successRgb.g}, ${successRgb.b};
+  
+  /* WARNING COLOR */
+  --color-warning: ${config.warning};
+  --color-warning-dark: ${config.warningDark};
+  --color-warning-rgb: ${warningRgb.r}, ${warningRgb.g}, ${warningRgb.b};
+  
+  /* DANGER COLOR */
+  --color-danger: ${config.danger};
+  --color-danger-dark: ${config.dangerDark};
+  --color-danger-rgb: ${dangerRgb.r}, ${dangerRgb.g}, ${dangerRgb.b};
+  
+  /* INFO COLOR */
+  --color-info: ${config.info};
+  --color-info-dark: ${config.infoDark};
+  --color-info-rgb: ${infoRgb.r}, ${infoRgb.g}, ${infoRgb.b};
+  
+  /* BUTTON SETTINGS */
+  --btn-radius: ${config.btnRadius}px;
+  --btn-shadow: ${config.shadowIntensity};
+  --btn-shadow-hover: ${config.shadowHover};
+}
+
+/* BUTTON BASE */
+.btn {
+  padding: var(--btn-padding);
+  font-size: var(--btn-font-size);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--btn-radius);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* BUTTON VARIANTS */
+.btn-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--btn-primary-text);
+  box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), var(--btn-shadow));
+}
+.btn-primary:hover {
+  box-shadow: 0 6px 25px rgba(var(--color-primary-rgb), var(--btn-shadow-hover));
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, var(--color-secondary), var(--color-secondary-dark));
+  color: var(--btn-secondary-text);
+  box-shadow: 0 4px 15px rgba(var(--color-secondary-rgb), var(--btn-shadow));
+}
+.btn-secondary:hover {
+  box-shadow: 0 6px 25px rgba(var(--color-secondary-rgb), var(--btn-shadow-hover));
+  transform: translateY(-2px);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--color-success), var(--color-success-dark));
+  color: white;
+  box-shadow: 0 4px 15px rgba(var(--color-success-rgb), var(--btn-shadow));
+}
+.btn-success:hover {
+  box-shadow: 0 6px 25px rgba(var(--color-success-rgb), var(--btn-shadow-hover));
+  transform: translateY(-2px);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, var(--color-warning), var(--color-warning-dark));
+  color: #1a1a1a;
+  box-shadow: 0 4px 15px rgba(var(--color-warning-rgb), var(--btn-shadow));
+}
+.btn-warning:hover {
+  box-shadow: 0 6px 25px rgba(var(--color-warning-rgb), var(--btn-shadow-hover));
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--color-danger), var(--color-danger-dark));
+  color: white;
+  box-shadow: 0 4px 15px rgba(var(--color-danger-rgb), var(--btn-shadow));
+}
+.btn-danger:hover {
+  box-shadow: 0 6px 25px rgba(var(--color-danger-rgb), var(--btn-shadow-hover));
+  transform: translateY(-2px);
+}
+
+.btn-info {
+  background: linear-gradient(135deg, var(--color-info), var(--color-info-dark));
+  color: white;
+  box-shadow: 0 4px 15px rgba(var(--color-info-rgb), var(--btn-shadow));
+}
+.btn-info:hover {
+  box-shadow: 0 6px 25px rgba(var(--color-info-rgb), var(--btn-shadow-hover));
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+.btn-outline:hover {
+  background: rgba(var(--color-primary-rgb), 0.1);
+  box-shadow: 0 0 20px rgba(var(--color-primary-rgb), 0.3);
+}
+
+.btn-ghost {
+  background: rgba(var(--color-primary-rgb), 0.1);
+  color: var(--color-primary);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+}
+.btn-ghost:hover {
+  background: rgba(var(--color-primary-rgb), 0.2);
+  border-color: rgba(var(--color-primary-rgb), 0.4);
+}
+
+/* BUTTON SIZES */
+.btn-xs { --btn-padding: 0.375rem 0.75rem; --btn-font-size: 0.75rem; }
+.btn-sm { --btn-padding: 0.5rem 1rem; --btn-font-size: 0.875rem; }
+.btn-md { --btn-padding: 0.75rem 1.5rem; --btn-font-size: 1rem; }
+.btn-lg { --btn-padding: 1rem 2rem; --btn-font-size: 1.125rem; }
+.btn-xl { --btn-padding: 1.25rem 2.5rem; --btn-font-size: 1.25rem; }`;
+      
+      document.getElementById('css-code').textContent = css;
+    }
+
+    // Event listeners
+    ['primary', 'primary-dark', 'primary-text', 'secondary', 'secondary-dark', 'secondary-text', 'success', 'warning', 'danger', 'info'].forEach(id => {
+      const input = document.getElementById(id);
+      const hexInput = document.getElementById(`${id}-hex`);
+      
+      input.addEventListener('input', (e) => {
+        const value = e.target.value;
+        hexInput.value = value;
+        
+        if (id.includes('-')) {
+          const parts = id.split('-');
+          config[parts[0] + parts[1].charAt(0).toUpperCase() + parts[1].slice(1)] = value;
+        } else {
+          config[id] = value;
+          // Auto-generate dark variant
+          const rgb = hexToRgb(value);
+          const darkValue = `#${Math.floor(rgb.r * 0.8).toString(16).padStart(2, '0')}${Math.floor(rgb.g * 0.8).toString(16).padStart(2, '0')}${Math.floor(rgb.b * 0.8).toString(16).padStart(2, '0')}`;
+          config[id + 'Dark'] = darkValue;
+          document.getElementById(`${id}-dark`).value = darkValue;
+          document.getElementById(`${id}-dark-hex`).value = darkValue;
+        }
+        
+        updateCSS();
+      });
+    });
+
+    document.getElementById('btn-radius').addEventListener('input', (e) => {
+      config.btnRadius = e.target.value;
+      document.getElementById('radius-value').textContent = `${e.target.value}px`;
+      updateCSS();
+    });
+
+    document.getElementById('shadow-intensity').addEventListener('input', (e) => {
+      config.shadowIntensity = e.target.value;
+      document.getElementById('shadow-value').textContent = e.target.value;
+      updateCSS();
+    });
+
+    document.getElementById('shadow-hover').addEventListener('input', (e) => {
+      config.shadowHover = e.target.value;
+      document.getElementById('shadow-hover-value').textContent = e.target.value;
+      updateCSS();
+    });
+
+    function copyCSS() {
+      const css = document.getElementById('css-code').textContent;
+      navigator.clipboard.writeText(css).then(() => {
+        const btn = document.querySelector('.copy-code-btn');
+        const original = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        setTimeout(() => btn.textContent = original, 2000);
+      });
+    }
+
+    // Initialize
+    updateCSS();
+  </script>
+</body>
+</html>
